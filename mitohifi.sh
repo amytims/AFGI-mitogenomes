@@ -42,11 +42,6 @@ for i in {1..15}; do
 	GB=$(realpath ${MITO_DIR}/*.gb)
 	echo $GB
 
-	# make blast db
-	singularity exec docker://ghcr.io/marcelauliano/mitohifi:master \
-		makeblastdb \
-			-in $FASTA -dbtype nucl
-
 	# make dir for mitohifi output and move there
 	mkdir -p /home/atims/get-organelle/afgi-mitogenomes/blastn/${FILE_NUM}
 	cd /home/atims/get-organelle/afgi-mitogenomes/blastn/${FILE_NUM}
