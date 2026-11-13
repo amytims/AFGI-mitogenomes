@@ -64,6 +64,9 @@ options:
 
 Array script for running fastp and megahit on a whole bunch of paired shortread datasets.
 
+## mitohifi.sh
+Script for downloading related mitogenomes and identifying potential mitogenome contigs with (MitoHiFi)[https://github.com/marcelauliano/MitoHiFi] in megahit output files. Uses a 4-column input config file: species name, file number, species name used to pull closely-related mitogenome, and translation table number to use for the organism
+
 
 ## get_organelle.sh
 
