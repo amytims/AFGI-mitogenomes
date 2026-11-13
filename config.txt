@@ -1,0 +1,15 @@
+Edgbastonia acuminata,617462,Edgbastonia alanwillsi,5
+Edgbastonia alanwillsi,617463,Edgbastonia alanwillsi,5
+Edgbastonia corrugata corrugata,617464,Edgbastonia alanwillsi,5
+Edgbastonia edgbastonensis,617465,Edgbastonia alanwillsi,5
+Edgbastonia jesswiseae,617466,Edgbastonia alanwillsi,5
+Edgbastonia pallida,617467,Edgbastonia alanwillsi,5
+Gabbia fontana,617468,Gabbia fuchsiana,5
+Glyptophysa sp.,617469,Glyptophysa gibbosa,5
+Gyraulus edgbastonensis,617470,Gyraulus acronicus,5
+Caridina thermophila,617471,Caridina thermophila,5
+Nannophya fenshami,617472,Nannophya australis,5
+Dugesia artesiana,617473,Dugesia aconcinna,9
+Austrochiltonia sp.,617474,Austrochiltonia australis,5
+Candonocypris sp.,617475,Candonocypris novaezelandiae,5
+Bassianobdella sp.,617476,Hirudinaria bpling,5
