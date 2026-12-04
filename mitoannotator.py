@@ -19,7 +19,9 @@ import urllib.request
 import argparse
 import gzip
 
-parser = argparse.ArgumentParser(description="Run a target fasta (compressed or uncompressed) through the MitoAnnotator process on MitoFish")
+parser = argparse.ArgumentParser(
+    description="Run a target fasta (compressed or uncompressed) through the MitoAnnotator process on MitoFish"
+)
 
 # Parse external options
 parser.add_argument(
@@ -55,7 +57,7 @@ if file_path.suffix.lower() in [".gz"]:
 
     with gzip.open(file_path, "rt", encoding="utf-8") as file:
         fasta_data = file.read()
-        
+
 # if it's not compressed, make sure it's a .fa or .fasta file and then open
 else:
     if not file_path.suffix.lower() in [".fa", ".fasta"]:
@@ -85,9 +87,7 @@ print(f"Files will be saved in {download_dir}/")
 
 
 # Initialize the Chrome browser
-driver = webdriver.Chrome(
-    service=Service(ChromeDriverManager().install())
-)
+driver = webdriver.Chrome(service=Service(ChromeDriverManager().install()))
 
 try:
     # Open the mitoannotator webpage
@@ -100,14 +100,18 @@ try:
     # Wait for the text box to be present in case it takes longer to load
     textbox_wait = WebDriverWait(driver, 10)
     text_box = textbox_wait.until(
-        EC.presence_of_element_located((By.CSS_SELECTOR, "textarea[data-v-4267c46e]"))
+        EC.presence_of_element_located(
+            (
+                By.CSS_SELECTOR,
+                'textarea[placeholder^="Input sequences in FASTA format"]',
+            )
+        )
     )
 
     # paste fasta data into the text box
     text_box.clear()  # Clears existing text if needed
     text_box.send_keys(fasta_data)
     print("Fasta data pasted into text box")
-
 
     # Find the Annotate! button and click it
     # TRYING TO CLICK WITH JAVASCRIPT CAUSES AN ERROR
@@ -119,7 +123,6 @@ try:
 
     submit_button.click()
     print("'Annotate!' button clicked successfully")
-
 
     # Wait for results to load and click "view results" button
     processing_wait = WebDriverWait(driver, 60)
@@ -171,7 +174,9 @@ try:
     urllib.request.urlretrieve(pdf_url, Path(download_dir, pdf_filename))
     print(f"Successfully downloaded .pdf to {Path(download_dir, pdf_filename)}")
 
-    print("Successfully annotated mitogenome and downloaded files. \nExiting browser window.")
+    print(
+        "Successfully annotated mitogenome and downloaded files. \nExiting browser window."
+    )
     time.sleep(3)
 
 finally:
