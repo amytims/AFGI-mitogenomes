@@ -4,8 +4,10 @@ Scripts for assembling and annotating mitogenomes from AFGI short-read datasets
 
 1. bpa_parallel_downloads.sh - downloads multiple files off BPA data portal in parallel
 2. mitoannotator.py - script for automating mitogenome annotation using the MitoFish web interface
-3. megahit.sh - test run of the MEGAHIT assembly program
-4. get_organelle.sh - test run of the getOrganelle program
+3. post-mitoannotator.sh - script for tidying up file names and creating new tarballs including the mitogenome plot
+4. trim_and_circularise.sh - script for trimming off overlapping ends of mitoBIM mitochondrial assemblies
+5. megahit.sh - test run of the MEGAHIT assembly program
+6. get_organelle.sh - test run of the getOrganelle program
 
 
 ## bpa_parallel_downloads.sh
@@ -60,6 +62,48 @@ options:
                         path to download parent directory. Files will be saved in download_dir/fasta/
 ```
 
+
+## post-mitoannotator.sh
+
+Unzips mitoannotator outputs, renames files, recompresses output into a .tar.gz file including the .pdf plot of the mitoannotator output, and saves compressed file into an output directory as `<input_filename>_FINAL.tar.gz`.
+
+### Usage
+
+```bash
+bash post-mitoannotator.sh MITOANNOTATOR_OUTPUT.tar.gz /path/to/output_directory/
+```
+
+If you have run mitoannotator.py on multiple files, you can iterate over all outputs in a directory with:
+
+```bash
+for file in $(ls <MITOANNOTATOR_OUTPUT_PARENT_DIR>/*/*.tar.gz); 
+do 
+    bash post-mitoannotator.sh $file <OUTPUT_DIRECTORY>
+done
+```
+
+
+## trim_and_circularise.sh
+
+>[!WARNING]
+    Requires `apptainer` to work
+
+Takes a .fasta file with a complete mitogenome, trims off overlapping ends, saves output file into a specified directory. Accepts file extensions .fa and .fasta; accepts .gz files, too.
+
+### Usage
+
+```bash
+bash trim_and_circularise.sh <file> </path/to/output_directory/>
+```
+
+You can iterate over all outputs in a directory with:
+
+```bash
+for file in $(ls /PATH/TO/READS/*.fa); do 
+    bash trim_and_circulise_test.sh $file <OUTPUT_DIR>
+done
+```
+
 ## megahit.sh
 
 Array script for running fastp and megahit on a whole bunch of paired shortread datasets.
@@ -71,3 +115,8 @@ Script for downloading related mitogenomes and identifying potential mitogenome 
 ## get_organelle.sh
 
 Test script for running getOrganelle on a paired shortread dataset. Decided not to continue with this program as it's more memory intensive than megahit
+
+## tadpole.sh
+
+Test script for running tadpole on paired shortread datasets. Decided not to continue with this program as preliminary results were not good
+
